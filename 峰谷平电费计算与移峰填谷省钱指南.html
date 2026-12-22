@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💰 峰谷平电费计算与移峰填谷省钱指南 | 电气计算工具集</title>
+<meta name="description" content="在线自动计算：电气计算工具集 - 电费计算模块">
+<meta name="keywords" content="峰谷平电价，电费计算，移峰填谷，储能，节能，两部制电价">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/峰谷平电费计算与移峰填谷省钱指南.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"💰 峰谷平电费计算与移峰填谷省钱指南","description":"在线自动计算：电气计算工具集 - 电费计算模块","keywords":"峰谷平电价，电费计算，移峰填谷，储能，节能，两部制电价","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/峰谷平电费计算与移峰填谷省钱指南.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>💰 峰谷平电费计算与移峰填谷省钱指南</h1>
+<blockquote>
+<p>在线自动计算：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电费计算模块</a></p>
+</blockquote>
+<h2>一、工商业电费构成</h2>
+<p>工商业用户（两部制电价）月度电费：</p>
+<pre><code>月度电费 = 电量电费 + 基本电费 + 力调电费
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>组成</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电量电费</td>
+<td>按峰/平/谷分时电价分别计费</td>
+</tr>
+<tr>
+<td>基本电费</td>
+<td>按变压器容量或最大需量计收</td>
+</tr>
+<tr>
+<td>力调电费</td>
+<td>功率因数高于/低于考核值时的奖惩</td>
+</tr>
+</tbody>
+</table>
+<p><strong>基本电费</strong>：按容量计约 20~30 元/kVA·月；按需量计约 30~45 元/kW·月（约为容量电价的 1.5~1.7 倍）。</p>
+<h2>二、分时电价与时段划分</h2>
+<p>各地时段划分不同，典型划分（工商业）：</p>
+<table>
+<thead>
+<tr>
+<th>时段</th>
+<th>常见时间</th>
+<th>电价关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>峰段</td>
+<td>8:00-11:00, 18:00-23:00</td>
+<td>平段 × 1.6~1.7</td>
+</tr>
+<tr>
+<td>平段</td>
+<td>6:00-8:00, 11:00-18:00</td>
+<td>基准</td>
+</tr>
+<tr>
+<td>谷段</td>
+<td>23:00-6:00</td>
+<td>平段 × 0.4~0.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>尖峰</strong>：部分省份在峰段内再设尖峰时段，电价为平段 × 1.8~2.0。</p>
+<h2>三、电费计算实例</h2>
+<p>某工厂：月用电量 100,000 kWh，峰/平/谷占比 45%/40%/15%，平段电价 0.65 元/kWh，峰段 1.06 元/kWh，谷段 0.31 元/kWh，变压器 2×1000kVA，基本电价 25 元/kVA·月。</p>
+<p><strong>电量电费</strong>：</p>
+<pre><code>峰段：100000 × 45% × 1.06 = 47,700 元
+平段：100000 × 40% × 0.65 = 26,000 元
+谷段：100000 × 15% × 0.31 = 4,650 元
+合计：78,350 元
+</code></pre>
+<p><strong>基本电费</strong>：2000 × 25 = 50,000 元</p>
+<p><strong>月度总电费 ≈ 128,350 元</strong>，平均电价 1.28 元/kWh。</p>
+<h2>四、移峰填谷能省多少钱</h2>
+<p>将 10% 用电量从峰段移到谷段（10,000 kWh）：</p>
+<pre><code>节省 = 10000 × (1.06 - 0.31) = 7,500 元/月
+年节省 = 90,000 元
+</code></pre>
+<p>常见移峰手段：</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>错峰生产</td>
+<td>排班灵活的工厂</td>
+</tr>
+<tr>
+<td>蓄冷/蓄热空调</td>
+<td>商场、酒店、办公楼</td>
+</tr>
+<tr>
+<td>谷段充电（电动叉车/车辆）</td>
+<td>物流仓储</td>
+</tr>
+<tr>
+<td>储能系统（低充高放）</td>
+<td>有投资预算的工商业</td>
+</tr>
+<tr>
+<td>水泵水箱谷段蓄水</td>
+<td>二次供水系统</td>
+</tr>
+</tbody>
+</table>
+<h2>五、储能投资回收期估算</h2>
+<p>以 100kW/200kWh 工商业储能为例：</p>
+<pre><code>每日一充一放，DOD 90%，效率 88%
+日移峰电量 = 200 × 0.9 × 0.88 ≈ 158 kWh
+日节省 ≈ 158 × (1.06 - 0.31) ≈ 119 元
+年节省（330天）≈ 39,000 元
+</code></pre>
+<p>若系统投资 15 万元，静态回收期 ≈ 3.8 年（尚未计补贴与需量管理收益）。</p>
+<h2>六、常见错误</h2>
+<ol>
+<li><strong>只看电量电价，忽略基本电费</strong>：变压器空载率高时，按需量计费可能更省</li>
+<li><strong>忽视力调电费</strong>：功率因数低于考核值（一般 0.9）会被加收 1%~3%</li>
+<li><strong>时段划分照搬外省</strong>：各省峰谷时段与浮动比例不同，必须按当地目录电价</li>
+<li><strong>储能测算不计效率</strong>：忽略 88%~92% 的循环效率会高估收益</li>
+</ol>
+<h2>七、在线计算工具</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电费计算模块</a> 输入月用电量与峰谷平占比、当地电价，即可得到：</p>
+<ul>
+<li>三段电费明细与基本电费</li>
+<li>月度总电费与平均电价</li>
+<li>与全平段的差值分析</li>
+</ul>
+<p>配合建筑能耗模块可测算节能改造收益。免费使用，无需注册。</p>
+<hr />
+<p><em>相关标签：#峰谷平电价 #电费计算 #移峰填谷 #储能 #节能 #两部制电价</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>
