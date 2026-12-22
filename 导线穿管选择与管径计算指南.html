@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔧 导线穿管选择与管径计算指南 | 电气计算工具集</title>
+<meta name="description" content="在线自动选管：电气计算工具集 - 穿管选择模块">
+<meta name="keywords" content="穿管选择，管径计算，GB50303，BV，YJV，电气施工">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/导线穿管选择与管径计算指南.html">
+<meta property="og:title" content="🔧 导线穿管选择与管径计算指南 | 电气计算工具集">
+<meta property="og:description" content="在线自动选管：电气计算工具集 - 穿管选择模块">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://18182119-qq.github.io/elec-articles/导线穿管选择与管径计算指南.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"🔧 导线穿管选择与管径计算指南","description":"在线自动选管：电气计算工具集 - 穿管选择模块","keywords":"穿管选择，管径计算，GB50303，BV，YJV，电气施工","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/导线穿管选择与管径计算指南.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>🔧 导线穿管选择与管径计算指南</h1>
+<blockquote>
+<p>在线自动选管：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 穿管选择模块</a></p>
+</blockquote>
+<h2>一、规范要求（GB 50303 / GB 50054）</h2>
+<p>穿管敷设时，<strong>管内导线（含绝缘层）总截面不应超过管内截面积的 40%</strong>：</p>
+<pre><code>A导线 ≤ 0.40 × A管
+</code></pre>
+<p>其他要点：
+1. 管径不宜小于导线束外径的 1.5 倍（便于穿线）
+2. 一个管子宜穿同一回路的导线；不同电压等级回路不宜同管
+3. 管路超过下列长度应加装接线盒：无弯 30m；一个弯 20m；两个弯 15m；三个弯 8m
+4. 埋地钢管需防腐处理；消防回路宜单独穿管</p>
+<h2>二、常用导线外径参考</h2>
+<table>
+<thead>
+<tr>
+<th>导线类型</th>
+<th>截面 mm²</th>
+<th>外径（约） mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BV</td>
+<td>1.5</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>BV</td>
+<td>2.5</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>BV</td>
+<td>4</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>BV</td>
+<td>6</td>
+<td>4.8</td>
+</tr>
+<tr>
+<td>BV</td>
+<td>10</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>BV</td>
+<td>16</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>2.5</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>4</td>
+<td>7.1</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>6</td>
+<td>7.7</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>10</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>16</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>YJV</td>
+<td>25</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：多芯电缆取整体外径；BV 单芯导线按单根外径乘以根数计算占管面积。</p>
+<h2>三、常用电线管规格</h2>
+<table>
+<thead>
+<tr>
+<th>管材类型</th>
+<th>常用规格（外径 mm）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PVC 电线管（JDG/KBG 镀锌管类似）</td>
+<td>16 · 20 · 25 · 32 · 40 · 50</td>
+</tr>
+<tr>
+<td>焊接钢管 SC</td>
+<td>15 · 20 · 25 · 32 · 40 · 50 · 70 · 80</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>公称管径</th>
+<th>内径（约） mm</th>
+<th>内截面积（约） mm²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>12.5</td>
+<td>123</td>
+</tr>
+<tr>
+<td>20</td>
+<td>16</td>
+<td>201</td>
+</tr>
+<tr>
+<td>25</td>
+<td>21</td>
+<td>346</td>
+</tr>
+<tr>
+<td>32</td>
+<td>27</td>
+<td>573</td>
+</tr>
+<tr>
+<td>40</td>
+<td>34</td>
+<td>908</td>
+</tr>
+<tr>
+<td>50</td>
+<td>43</td>
+<td>1452</td>
+</tr>
+</tbody>
+</table>
+<h2>四、计算实例</h2>
+<p>已知：3 根 BV-4mm²（相线+N）+ 1 根 BV-4mm²（PE），共 4 根穿管。</p>
+<p><strong>步骤 1</strong>：单根外径 4.2mm，截面积</p>
+<pre><code>A1 = π/4 × 4.2² = 13.9 mm²
+4 根合计：A = 4 × 13.9 = 55.5 mm²
+</code></pre>
+<p><strong>步骤 2</strong>：所需管内截面积</p>
+<pre><code>A管 ≥ 55.5 / 0.40 = 138.8 mm²
+</code></pre>
+<p><strong>步骤 3</strong>：查表 → 16 管内截面积 123 mm²（不够），<strong>选 20 管（201 mm²）</strong></p>
+<p><strong>校验填充率</strong>：55.5 / 201 = 27.6% ✓（≤40%，且留有余量）</p>
+<h2>五、速查经验表（BV 导线，穿管暗敷）</h2>
+<table>
+<thead>
+<tr>
+<th>导线组合</th>
+<th>16 管</th>
+<th>20 管</th>
+<th>25 管</th>
+<th>32 管</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2~3 根 1.5mm²</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3 根 2.5mm²</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>4~5 根 2.5mm²</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3 根 4mm²</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>4~5 根 4mm²</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3 根 6mm²</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>4~5 根 6mm²</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3 根 10mm²</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>4~5 根 10mm²</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：实际工程以精确计算为准，本表供快速估算。</p>
+<h2>六、常见错误</h2>
+<ol>
+<li><strong>忘记计入 PE 线</strong>：3+N 系统实际是 4 根线</li>
+<li><strong>用外径当内径</strong>：PVC 管壁厚 1.5~2mm，内外径差别不小</li>
+<li><strong>长距离多弯不加接线盒</strong>：穿线困难，导线绝缘易损伤</li>
+<li><strong>强弱电同管</strong>：产生干扰，应分管分槽</li>
+<li><strong>管径选太紧</strong>：填充率贴着 40% 上限，穿线时绝缘层易刮伤，建议按 ≤35% 控制</li>
+</ol>
+<h2>七、在线计算工具</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 穿管选择模块</a> 输入导线截面、根数、类型，即可自动得到：</p>
+<ul>
+<li>导线束总占管面积</li>
+<li>满足 40% 填充率的最小管径</li>
+<li>实际填充率</li>
+</ul>
+<p>免费使用，无需注册。</p>
+<hr />
+<p><em>相关标签：#穿管选择 #管径计算 #GB50303 #BV #YJV #电气施工</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>
