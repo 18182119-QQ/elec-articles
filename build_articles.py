@@ -2,6 +2,7 @@
 
 Usage: python -X utf8 build_articles.py
 Reads all .md files (except README.md) and writes <name>.html next to them.
+Adds related-article links and a <main> landmark for accessibility.
 """
 import re
 from pathlib import Path
@@ -22,6 +23,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="keywords" content="{keywords}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{canonical}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="{title} | 电气计算工具集">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
@@ -35,6 +37,7 @@ body{{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backg
 .topbar{{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}}
 .topbar a{{color:#fff;text-decoration:none;font-size:14px}}
 .topbar .cta{{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}}
+main{{display:block}}
 article{{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}}
 h1{{font-size:22px;color:#1a3a5c;margin-bottom:18px}}
 h2{{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}}
@@ -50,10 +53,12 @@ pre{{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:
 pre code{{background:none;color:inherit;padding:0}}
 blockquote{{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}}
 blockquote p{{margin:0}}
-a{{color:#2d6a9f}}
-.cta-bottom{{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}}
-.cta-bottom a{{color:#c00;font-weight:600}}
-.footer{{text-align:center;padding:20px;font-size:12px;color:#999}}
+a{{color:#1a5c8a}}
+.related{{margin-top:26px;border-top:1px solid #e0e6ec;padding-top:16px}}
+.related ul{{margin:10px 0 0 20px}}
+.related a{{font-weight:500}}
+.footer{{text-align:center;padding:20px;font-size:12px;color:#555}}
+.footer a{{color:#1a5c8a;text-decoration:underline}}
 </style>
 </head>
 <body>
@@ -61,9 +66,17 @@ a{{color:#2d6a9f}}
   <a href="{base}/">← 文章目录</a>
   <a class="cta" href="{tool}" target="_blank">🔧 免费在线计算工具</a>
 </div>
+<main>
 <article>
 {body}
+<section class="related">
+<h2>📚 相关文章</h2>
+<ul>
+{related}
+</ul>
+</section>
 </article>
+</main>
 <div class="footer">
   <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
 </div>
@@ -92,7 +105,13 @@ def extract_keywords(html):
     return "电气设计,计算工具,电气工程师"
 
 
-def convert(md_path):
+def title_of(md_path):
+    raw = md_path.read_text(encoding="utf-8")
+    m = re.search(r"^#\s+(.+)$", raw, re.M)
+    return m.group(1).strip() if m else md_path.stem
+
+
+def convert(md_path, titles):
     raw = md_path.read_text(encoding="utf-8")
     body = markdown.markdown(raw, extensions=["tables", "fenced_code"])
     title = re.search(r"<h1>(.*?)</h1>", body, re.S).group(1)
@@ -107,9 +126,13 @@ def convert(md_path):
         '"url":"%s","author":{"@type":"Person","name":"电气工程师工具集"}}'
         % (title, desc.replace('"', "'"), keywords, canonical)
     )
+    related = "\n".join(
+        '<li><a href="%s.html">%s</a></li>' % (s, t)
+        for s, t in titles.items() if s != slug
+    )
     html = TEMPLATE.format(
         title=title, desc=desc, keywords=keywords, canonical=canonical,
-        jsonld=jsonld, base=BASE, tool=TOOL, body=body,
+        jsonld=jsonld, base=BASE, tool=TOOL, body=body, related=related,
     )
     out = md_path.with_suffix(".html")
     out.write_text(html, encoding="utf-8")
@@ -117,7 +140,7 @@ def convert(md_path):
 
 
 if __name__ == "__main__":
-    for md in sorted(ROOT.glob("*.md")):
-        if md.name == "README.md":
-            continue
-        convert(md)
+    mds = [md for md in sorted(ROOT.glob("*.md")) if md.name != "README.md"]
+    titles = {md.stem: title_of(md) for md in mds}
+    for md in mds:
+        convert(md, titles)
