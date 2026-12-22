@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>☀️ 光伏项目投资收益计算完整指南（2026版） | 电气计算工具集</title>
+<meta name="description" content="在线快速测算：电气计算工具集 - 光伏收益模块">
+<meta name="keywords" content="光伏发电，光伏投资，分布式光伏，收益测算，太阳能，新能源">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/光伏投资收益计算完整指南.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"☀️ 光伏项目投资收益计算完整指南（2026版）","description":"在线快速测算：电气计算工具集 - 光伏收益模块","keywords":"光伏发电，光伏投资，分布式光伏，收益测算，太阳能，新能源","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/光伏投资收益计算完整指南.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>☀️ 光伏项目投资收益计算完整指南（2026版）</h1>
+<blockquote>
+<p>在线快速测算：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 光伏收益模块</a></p>
+</blockquote>
+<h2>一、核心公式</h2>
+<h3>1. 年发电量估算</h3>
+<pre><code>年发电量 E = 装机容量(kWp) × 年有效利用小时数(h) × 系统效率η
+</code></pre>
+<p><strong>系统效率 η 取值参考：</strong></p>
+<table>
+<thead>
+<tr>
+<th>系统类型</th>
+<th>η 范围</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>集中式地面电站</td>
+<td>0.80~0.85</td>
+<td>含变压器损耗、线损</td>
+</tr>
+<tr>
+<td>分布式工商业屋顶</td>
+<td>0.78~0.82</td>
+<td>含自用变压器损耗</td>
+</tr>
+<tr>
+<td>分布式户用</td>
+<td>0.75~0.80</td>
+<td>逆变器+线损</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 年有效利用小时数（中国主要城市）</h3>
+<table>
+<thead>
+<tr>
+<th>城市</th>
+<th>年利用小时数(h)</th>
+<th>年辐照量(kWh/m²)</th>
+<th>资源区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>格尔木</td>
+<td>1700~1800</td>
+<td>6200</td>
+<td>I类</td>
+</tr>
+<tr>
+<td>银川</td>
+<td>1500~1600</td>
+<td>5400</td>
+<td>II类</td>
+</tr>
+<tr>
+<td>北京</td>
+<td>1300~1400</td>
+<td>4800</td>
+<td>II类</td>
+</tr>
+<tr>
+<td>上海</td>
+<td>1100~1200</td>
+<td>4400</td>
+<td>III类</td>
+</tr>
+<tr>
+<td>重庆</td>
+<td>900~1000</td>
+<td>3800</td>
+<td>III类</td>
+</tr>
+<tr>
+<td>广州</td>
+<td>1050~1150</td>
+<td>4200</td>
+<td>III类</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 收益计算</h3>
+<pre><code>年收益 = 自用电量 × 自用电价 + 上网电量 × 上网电价
+静态回收期 = 总投资 / 年收益
+年化ROI = 年收益 / 总投资 × 100%
+</code></pre>
+<h2>二、实际案例</h2>
+<h3>案例：重庆某工厂屋顶 100kWp 分布式光伏</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>装机容量</td>
+<td>100 kWp</td>
+</tr>
+<tr>
+<td>年利用小时数</td>
+<td>1000 h</td>
+</tr>
+<tr>
+<td>系统效率</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>自用电价</td>
+<td>0.65 元/kWh</td>
+</tr>
+<tr>
+<td>余电上网电价</td>
+<td>0.39 元/kWh</td>
+</tr>
+<tr>
+<td>自用比例</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>总投资</td>
+<td>40 万元</td>
+</tr>
+</tbody>
+</table>
+<p><strong>计算过程：</strong></p>
+<ol>
+<li>年发电量 = 100 × 1000 × 0.80 = <strong>88,000 kWh</strong></li>
+<li>自用电量 = 88,000 × 0.80 = 70,400 kWh</li>
+<li>上网电量 = 88,000 × 0.20 = 17,600 kWh</li>
+<li>年收益 = 70,400 × 0.65 + 17,600 × 0.39 = 45,760 + 6,864 = <strong>52,624 元</strong></li>
+<li>静态回收期 = 400,000 / 52,624 ≈ <strong>7.6 年</strong></li>
+<li>年化ROI = 52,624 / 400,000 = <strong>13.2%</strong></li>
+<li>25年累计收益 = 52,624 × 25 = <strong>131.56 万元</strong>（未考虑衰减）</li>
+</ol>
+<h2>三、影响收益的关键因素</h2>
+<ol>
+<li><strong>组件衰减</strong>：首年约2%，之后每年0.5~0.7%，25年效率约85%</li>
+<li><strong>运维成本</strong>：约0.05~0.10 元/W/年</li>
+<li><strong>电价变动</strong>：工商业电价有波动风险</li>
+<li><strong>自用比例</strong>：自用比例越高，收益越高（因上网电价低于自用电价）</li>
+<li><strong>逆变器效率</strong>：约97~99%</li>
+<li><strong>灰尘/遮挡</strong>：需定期清洁</li>
+</ol>
+<h2>四、25年现金流考虑衰减的修正模型</h2>
+<pre><code>第n年发电量 = E1 × (1 - 0.006)^(n-1)   （首年衰减2%已含在η中）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>效率系数</th>
+<th>年发电量(kWh)</th>
+<th>年收益(元)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.000</td>
+<td>88,000</td>
+<td>52,624</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.976</td>
+<td>85,888</td>
+<td>51,389</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.942</td>
+<td>82,896</td>
+<td>49,594</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0.908</td>
+<td>79,904</td>
+<td>47,804</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.874</td>
+<td>76,912</td>
+<td>46,014</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0.840</td>
+<td>73,920</td>
+<td>44,224</td>
+</tr>
+</tbody>
+</table>
+<p>25年累计收益（含衰减）≈ <strong>117.5万元</strong>（vs 无衰减131.6万元）</p>
+<h2>五、在线工具推荐</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 光伏收益模块</a> 可直接输入参数获得完整测算结果，包括：</p>
+<ul>
+<li>年发电量、自用电量、上网电量</li>
+<li>年收益、静态回收期</li>
+<li>年化收益率</li>
+<li>累计净收益</li>
+</ul>
+<p>免费使用，无需注册。</p>
+<hr />
+<p><em>相关标签：#光伏发电 #光伏投资 #分布式光伏 #收益测算 #太阳能 #新能源</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>

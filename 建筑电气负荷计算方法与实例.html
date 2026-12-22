@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📋 建筑电气负荷计算方法与实例（需要系数法） | 电气计算工具集</title>
+<meta name="description" content="在线批量计算：电气计算工具集 - 批量负荷模块">
+<meta name="keywords" content="负荷计算，需要系数法，电气设计，GB50052，配电设计，变压器选型">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/建筑电气负荷计算方法与实例.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"📋 建筑电气负荷计算方法与实例（需要系数法）","description":"在线批量计算：电气计算工具集 - 批量负荷模块","keywords":"负荷计算，需要系数法，电气设计，GB50052，配电设计，变压器选型","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/建筑电气负荷计算方法与实例.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>📋 建筑电气负荷计算方法与实例（需要系数法）</h1>
+<blockquote>
+<p>在线批量计算：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 批量负荷模块</a></p>
+</blockquote>
+<h2>一、基本公式（GB 50052-2009）</h2>
+<pre><code>P30 = Pe × Kx                    （单组有功）
+Q30 = P30 × tanφ                 （单组无功）
+ΣP30 = Σ(P30_i) × KΣp            （总有功，含同时系数）
+ΣQ30 = Σ(Q30_i) × KΣq            （总无功，含同时系数）
+S30 = √(P30² + Q30²)             （总视在）
+I30 = S30 / (√3 × UN)             （总电流，UN=380V）
+</code></pre>
+<h2>二、需要系数推荐值</h2>
+<table>
+<thead>
+<tr>
+<th>负荷类型</th>
+<th>Kx</th>
+<th>cosφ</th>
+<th>tanφ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>照明（冷光源）</td>
+<td>0.85~0.95</td>
+<td>0.90</td>
+<td>0.48</td>
+</tr>
+<tr>
+<td>照明（热光源）</td>
+<td>0.90~1.00</td>
+<td>1.00</td>
+<td>0</td>
+</tr>
+<tr>
+<td>空调机组</td>
+<td>0.70~0.80</td>
+<td>0.80</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>电梯</td>
+<td>0.50~0.60</td>
+<td>0.70</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>水泵</td>
+<td>0.70~0.80</td>
+<td>0.80</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>风机</td>
+<td>0.65~0.80</td>
+<td>0.80</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>厨房设备</td>
+<td>0.50~0.70</td>
+<td>0.85</td>
+<td>0.62</td>
+</tr>
+<tr>
+<td>计算机房</td>
+<td>0.70~0.85</td>
+<td>0.85</td>
+<td>0.62</td>
+</tr>
+<tr>
+<td>实验室</td>
+<td>0.30~0.50</td>
+<td>0.85</td>
+<td>0.62</td>
+</tr>
+</tbody>
+</table>
+<h2>三、同时系数 KΣ</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>KΣp</th>
+<th>KΣq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>车间干线</td>
+<td>0.85~0.95</td>
+<td>0.90~0.97</td>
+</tr>
+<tr>
+<td>配电所母线</td>
+<td>0.80~0.90</td>
+<td>0.93~0.97</td>
+</tr>
+<tr>
+<td>总降压所</td>
+<td>0.75~0.85</td>
+<td>0.93~0.97</td>
+</tr>
+</tbody>
+</table>
+<p><strong>经验值：一般取 0.85~0.90</strong></p>
+<h2>四、完整实例</h2>
+<h3>某办公楼配电回路</h3>
+<table>
+<thead>
+<tr>
+<th>回路名称</th>
+<th>Pe(kW)</th>
+<th>Kx</th>
+<th>cosφ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>照明-1F</td>
+<td>30</td>
+<td>0.90</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>照明-2F~5F</td>
+<td>80</td>
+<td>0.90</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>空调机组</td>
+<td>120</td>
+<td>0.75</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>电梯×2</td>
+<td>30</td>
+<td>0.55</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>水泵房</td>
+<td>15</td>
+<td>0.75</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>弱电/IT</td>
+<td>10</td>
+<td>0.80</td>
+<td>0.85</td>
+</tr>
+</tbody>
+</table>
+<p><strong>计算：</strong></p>
+<table>
+<thead>
+<tr>
+<th>回路</th>
+<th>P30(kW)</th>
+<th>Q30(kvar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>照明-1F</td>
+<td>27.0</td>
+<td>13.08</td>
+</tr>
+<tr>
+<td>照明-2F~5F</td>
+<td>72.0</td>
+<td>34.88</td>
+</tr>
+<tr>
+<td>空调机组</td>
+<td>90.0</td>
+<td>67.50</td>
+</tr>
+<tr>
+<td>电梯×2</td>
+<td>16.5</td>
+<td>16.83</td>
+</tr>
+<tr>
+<td>水泵房</td>
+<td>11.25</td>
+<td>8.44</td>
+</tr>
+<tr>
+<td>弱电/IT</td>
+<td>8.0</td>
+<td>4.96</td>
+</tr>
+<tr>
+<td><strong>Σ（KΣ=0.9）</strong></td>
+<td><strong>202.3</strong></td>
+<td><strong>130.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>结果：</strong></p>
+<pre><code>P30 = 202.3 kW
+Q30 = 130.0 kvar
+S30 = √(202.3² + 130.0²) = 240.6 kVA
+cosφ总 = 202.3/240.6 = 0.84
+I30 = 240,600 / (1.732×380) = 365.6 A
+</code></pre>
+<p><strong>变压器选择（负荷率β=0.85）：</strong></p>
+<pre><code>单台需容量 = 240.6 / 0.85 = 283 kVA
+选：315 kVA 干式变压器 SCB14-315/10/0.4
+</code></pre>
+<h2>五、常见错误</h2>
+<ol>
+<li>❌ 忘记乘以同时系数KΣ → 结果偏大</li>
+<li>❌ cosφ≠1时用 P/cosφ 计算S但忘记 tanφ → 忽略无功</li>
+<li>❌ 电梯Kx取太高（单台电梯通常0.5~0.6，不是1.0）</li>
+<li>❌ 备用设备计入计算负荷</li>
+<li>❌ 消防负荷单独计算（需要另行考虑）</li>
+</ol>
+<h2>六、在线工具</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 批量负荷模块</a> 可直接输入多个回路自动汇总，支持导出Excel。</p>
+<hr />
+<p><em>相关标签：#负荷计算 #需要系数法 #电气设计 #GB50052 #配电设计 #变压器选型</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>

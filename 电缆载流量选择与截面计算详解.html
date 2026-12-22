@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔌 电缆载流量选择与截面计算详解 | 电气计算工具集</title>
+<meta name="description" content="在线自动选型：电气计算工具集 - 电缆选型模块">
+<meta name="keywords" content="电缆选型，载流量，电缆截面，电气设计，BV电缆，YJV电缆">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/电缆载流量选择与截面计算详解.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"🔌 电缆载流量选择与截面计算详解","description":"在线自动选型：电气计算工具集 - 电缆选型模块","keywords":"电缆选型，载流量，电缆截面，电气设计，BV电缆，YJV电缆","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/电缆载流量选择与截面计算详解.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>🔌 电缆载流量选择与截面计算详解</h1>
+<blockquote>
+<p>在线自动选型：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电缆选型模块</a></p>
+</blockquote>
+<h2>一、基本原理</h2>
+<p>电缆截面选择需同时满足两个条件：</p>
+<ol>
+<li><strong>载流量条件</strong>：电缆允许载流量 ≥ 计算电流</li>
+<li><strong>电压降条件</strong>：线路末端电压偏移不超过允许值</li>
+</ol>
+<p>取两者中较大者作为最终选型结果。</p>
+<h2>二、常用载流量速查表（铜芯）</h2>
+<h3>PVC绝缘（BV/BVR）</h3>
+<table>
+<thead>
+<tr>
+<th>截面(mm²)</th>
+<th>穿管暗敷(A)</th>
+<th>桥架明敷(A)</th>
+<th>直埋(A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5</td>
+<td>15</td>
+<td>18</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>21</td>
+<td>25</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>28</td>
+<td>33</td>
+<td>31</td>
+</tr>
+<tr>
+<td>6</td>
+<td>36</td>
+<td>43</td>
+<td>40</td>
+</tr>
+<tr>
+<td>10</td>
+<td>50</td>
+<td>60</td>
+<td>55</td>
+</tr>
+<tr>
+<td>16</td>
+<td>66</td>
+<td>79</td>
+<td>72</td>
+</tr>
+<tr>
+<td>25</td>
+<td>88</td>
+<td>105</td>
+<td>95</td>
+</tr>
+<tr>
+<td>35</td>
+<td>110</td>
+<td>131</td>
+<td>118</td>
+</tr>
+<tr>
+<td>50</td>
+<td>140</td>
+<td>167</td>
+<td>150</td>
+</tr>
+<tr>
+<td>70</td>
+<td>175</td>
+<td>209</td>
+<td>187</td>
+</tr>
+<tr>
+<td>95</td>
+<td>210</td>
+<td>252</td>
+<td>224</td>
+</tr>
+<tr>
+<td>120</td>
+<td>240</td>
+<td>288</td>
+<td>256</td>
+</tr>
+<tr>
+<td>150</td>
+<td>275</td>
+<td>330</td>
+<td>292</td>
+</tr>
+<tr>
+<td>185</td>
+<td>320</td>
+<td>384</td>
+<td>340</td>
+</tr>
+<tr>
+<td>240</td>
+<td>375</td>
+<td>450</td>
+<td>398</td>
+</tr>
+</tbody>
+</table>
+<h3>XLPE绝缘（YJV）</h3>
+<table>
+<thead>
+<tr>
+<th>截面(mm²)</th>
+<th>穿管暗敷(A)</th>
+<th>桥架明敷(A)</th>
+<th>直埋(A)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5</td>
+<td>20</td>
+<td>24</td>
+<td>22</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>27</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>4</td>
+<td>36</td>
+<td>43</td>
+<td>40</td>
+</tr>
+<tr>
+<td>6</td>
+<td>46</td>
+<td>55</td>
+<td>51</td>
+</tr>
+<tr>
+<td>10</td>
+<td>63</td>
+<td>76</td>
+<td>70</td>
+</tr>
+<tr>
+<td>16</td>
+<td>85</td>
+<td>102</td>
+<td>94</td>
+</tr>
+<tr>
+<td>25</td>
+<td>112</td>
+<td>134</td>
+<td>123</td>
+</tr>
+<tr>
+<td>35</td>
+<td>138</td>
+<td>166</td>
+<td>152</td>
+</tr>
+<tr>
+<td>50</td>
+<td>168</td>
+<td>202</td>
+<td>185</td>
+</tr>
+<tr>
+<td>70</td>
+<td>213</td>
+<td>256</td>
+<td>234</td>
+</tr>
+<tr>
+<td>95</td>
+<td>258</td>
+<td>310</td>
+<td>284</td>
+</tr>
+<tr>
+<td>120</td>
+<td>298</td>
+<td>358</td>
+<td>328</td>
+</tr>
+<tr>
+<td>150</td>
+<td>340</td>
+<td>408</td>
+<td>374</td>
+</tr>
+<tr>
+<td>185</td>
+<td>395</td>
+<td>474</td>
+<td>434</td>
+</tr>
+<tr>
+<td>240</td>
+<td>465</td>
+<td>558</td>
+<td>512</td>
+</tr>
+</tbody>
+</table>
+<h2>三、修正系数</h2>
+<h3>1. 环境温度修正</h3>
+<table>
+<thead>
+<tr>
+<th>环境温度(°C)</th>
+<th>PVC绝缘</th>
+<th>XLPE绝缘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>1.06</td>
+<td>1.04</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>35</td>
+<td>0.94</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0.87</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>45</td>
+<td>0.79</td>
+<td>0.87</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 并列敷设修正</h3>
+<table>
+<thead>
+<tr>
+<th>并列根数</th>
+<th>桥架间距0</th>
+<th>桥架间距&gt;100mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.85</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.78</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.72</td>
+<td>0.87</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.65</td>
+<td>0.83</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 敷设方式综合修正</h3>
+<pre><code>实际允许载流量 = 标称载流量 × 温度修正 × 并列修正
+</code></pre>
+<h2>四、选型实例</h2>
+<h3>例子：计算电流85A的照明配电干线</h3>
+<p><strong>条件：</strong>
+- 计算电流 Ijs = 85A
+- 敷设方式：桥架明敷
+- 导体：铜芯，PVC绝缘
+- 环境温度：35°C</p>
+<p><strong>步骤：</strong></p>
+<ol>
+<li>温度修正：85 / 0.94 = 90.4A（需此等效电流的载流量）</li>
+<li>查表：桥架明敷 PVC 铜芯：</li>
+<li>25mm² → 105A ✓（&gt;90.4）</li>
+<li>16mm² → 79A ✗（&lt;90.4）</li>
+<li>选定截面：<strong>25 mm²</strong></li>
+</ol>
+<h3>验证电压降（100m线路，cosφ=0.8，380V）</h3>
+<p>R = 0.0175 × 100 × 2 / 25 / 1000 = 0.00014 Ω
+ΔU = √3 × 85 × 0.00014 × 0.8 = 0.0165V
+ΔU% = 0.0165/380 = 0.004% &lt;&lt; 5% ✓</p>
+<p><strong>结论：选用 BV-5×25，满足要求。</strong></p>
+<h2>五、在线自动选型</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电缆选型模块</a> 可自动完成上述计算，输入计算电流和敷设条件即可得到推荐截面。</p>
+<hr />
+<p><em>相关标签：#电缆选型 #载流量 #电缆截面 #电气设计 #BV电缆 #YJV电缆</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>

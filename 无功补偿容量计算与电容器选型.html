@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔧 无功补偿容量计算与电容器选型 | 电气计算工具集</title>
+<meta name="description" content="在线快速计算：电气计算工具集 - 无功补偿模块">
+<meta name="keywords" content="无功补偿，功率因数，电容器，节能，GB50052，电容补偿">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/无功补偿容量计算与电容器选型.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"🔧 无功补偿容量计算与电容器选型","description":"在线快速计算：电气计算工具集 - 无功补偿模块","keywords":"无功补偿，功率因数，电容器，节能，GB50052，电容补偿","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/无功补偿容量计算与电容器选型.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>🔧 无功补偿容量计算与电容器选型</h1>
+<blockquote>
+<p>在线快速计算：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 无功补偿模块</a></p>
+</blockquote>
+<h2>一、为什么要做无功补偿</h2>
+<p>GB 50052 规定：<strong>高压侧月平均功率因数应不低于 0.9</strong>。</p>
+<p>未补偿的典型问题：
+1. 供电部门罚款（功率因数低于0.9时）
+2. 线路损耗增加（同功率下电流增大）
+3. 变压器容量浪费（视在功率S增大）
+4. 电压质量下降</p>
+<p><strong>补偿收益：</strong>
+| 项目 | 效果 |
+|------|------|
+| 减少线损 | 补偿后电流下降，线损降低 |
+| 提高变压器利用率 | 同容量可带更多负荷 |
+| 减少电费 | 避免功率因数罚款 |
+| 改善电压 | 减少线路电压降 |</p>
+<h2>二、基本公式</h2>
+<pre><code>Qc = P30 × (tanφ1 - tanφ2)
+</code></pre>
+<p>其中：
+- P30：计算有功功率 (kW)
+- tanφ1：补偿前功率因数对应正切值
+- tanφ2：补偿后目标功率因数对应正切值
+- Qc：所需补偿容量 (kvar)</p>
+<h3>cosφ 对应 tanφ 速查</h3>
+<table>
+<thead>
+<tr>
+<th>cosφ</th>
+<th>tanφ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.70</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>0.80</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td>0.62</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>0.48</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+<h2>三、补偿方式选择</h2>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>位置</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高压集中补偿</td>
+<td>10kV母线</td>
+<td>维护方便</td>
+<td>补偿效果不如低压侧</td>
+</tr>
+<tr>
+<td><strong>低压集中补偿</strong></td>
+<td>0.4kV母线</td>
+<td><strong>效果最好，最常用</strong></td>
+<td>需要自动投切装置</td>
+</tr>
+<tr>
+<td>就地补偿</td>
+<td>电动机旁</td>
+<td>线损最低</td>
+<td>分散，投资高</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推荐：低压集中补偿至 cosφ=0.95，通常最经济。</strong></p>
+<h2>四、电容器选型要点</h2>
+<ol>
+<li><strong>单组容量</strong>：常用 30kvar 或 40kvar/组</li>
+<li><strong>分组投切</strong>：按负荷变化自动投切，避免过补偿</li>
+<li><strong>电抗器</strong>：如系统有谐波，需串联电抗器（通常7%）</li>
+<li><strong>控制方式</strong>：按功率因数或无功功率自动控制</li>
+</ol>
+<h2>五、实例计算</h2>
+<h3>某办公楼，P30=200kW，补偿前cosφ=0.75，目标cosφ=0.95</h3>
+<pre><code>tanφ1 = 0.88（对应cosφ=0.75）
+tanφ2 = 0.33（对应cosφ=0.95）
+Qc = 200 × (0.88 - 0.33) = 110 kvar
+</code></pre>
+<p><strong>选型：</strong>
+- 配置 120 kvar（留余量约10%）
+- 分 4 组 × 30kvar 自动投切
+- 选用 BSMJ 系列自愈式并联电容器</p>
+<h3>补偿后验证</h3>
+<pre><code>补偿前 S30 = 200/0.75 = 267 kVA
+补偿后 S30 = 200/0.95 = 211 kVA
+变压器容量降低约 21%！
+</code></pre>
+<h2>六、常见错误</h2>
+<ol>
+<li>❌ 补偿容量过大导致过补偿（cosφ超前）→ 可能产生过电压</li>
+<li>❌ 忽略谐波 → 电容器可能谐振损坏</li>
+<li>❌ 固定容量不分组 → 轻载时过补偿</li>
+<li>❌ 忘记电抗器 → 谐波环境电容器频繁损坏</li>
+</ol>
+<h2>七、在线计算工具</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 无功补偿模块</a> 直接输入 P30、cosφ1、cosφ2 即可得到：</p>
+<ul>
+<li>所需补偿容量 Qc</li>
+<li>推荐标准电容器容量</li>
+<li>建议分组数</li>
+<li>补偿后视在功率</li>
+</ul>
+<p>免费使用，无需注册。</p>
+<hr />
+<p><em>相关标签：#无功补偿 #功率因数 #电容器 #节能 #GB50052 #电容补偿</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>
