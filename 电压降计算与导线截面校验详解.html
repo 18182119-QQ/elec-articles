@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📉 电压降计算与导线截面校验详解 | 电气计算工具集</title>
+<meta name="description" content="在线自动校验：电气计算工具集 - 电压降模块">
+<meta name="keywords" content="电压降，导线截面，电缆选型，电气设计，GB50052">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://18182119-qq.github.io/elec-articles/电压降计算与导线截面校验详解.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"📉 电压降计算与导线截面校验详解","description":"在线自动校验：电气计算工具集 - 电压降模块","keywords":"电压降，导线截面，电缆选型，电气设计，GB50052","inLanguage":"zh-CN","url":"https://18182119-qq.github.io/elec-articles/电压降计算与导线截面校验详解.html","author":{"@type":"Person","name":"电气工程师工具集"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:#333;line-height:1.85}
+.topbar{background:#1a3a5c;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:#fff;text-decoration:none;font-size:14px}
+.topbar .cta{background:#f5a623;color:#1a3a5c;padding:6px 14px;border-radius:6px;font-weight:600}
+article{max-width:820px;margin:0 auto;background:#fff;padding:40px 32px;margin-top:24px;margin-bottom:30px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+h1{font-size:22px;color:#1a3a5c;margin-bottom:18px}
+h2{font-size:18px;color:#1a3a5c;margin:26px 0 10px;border-left:4px solid #f5a623;padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:8px}
+ul,ol{margin:8px 0 14px 24px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:7px 10px;text-align:left}
+th{background:#e8f0f8;color:#1a3a5c}
+tr:nth-child(even){background:#fafbfd}
+code{background:#f1f3f6;padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:#1e2a36;color:#e8eef4;padding:16px;border-radius:8px;overflow-x:auto;margin:12px 0}
+pre code{background:none;color:inherit;padding:0}
+blockquote{border-left:4px solid #f5a623;background:#fff8e8;padding:10px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+a{color:#2d6a9f}
+.cta-bottom{background:#fff3cd;border-radius:10px;padding:18px;text-align:center;margin:30px 0 0}
+.cta-bottom a{color:#c00;font-weight:600}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://18182119-qq.github.io/elec-articles/">← 文章目录</a>
+  <a class="cta" href="https://18182119-qq.github.io/elec-calc-tool/" target="_blank">🔧 免费在线计算工具</a>
+</div>
+<article>
+<h1>📉 电压降计算与导线截面校验详解</h1>
+<blockquote>
+<p>在线自动校验：<a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电压降模块</a></p>
+</blockquote>
+<h2>一、为什么电压降必须校验</h2>
+<p>电压过低会导致：电动机转矩下降（转矩与电压平方成正比）、灯具光效降低、电子设备重启。规范要求：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>允许电压降（GB 50052 / GB 50034）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般照明</td>
+<td>≤5%</td>
+</tr>
+<tr>
+<td>应急照明、疏散指示</td>
+<td>≤5%</td>
+</tr>
+<tr>
+<td>电动机回路</td>
+<td>≤5%（起动时按制造厂要求）</td>
+</tr>
+<tr>
+<td>末端用电设备</td>
+<td>≤5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工程习惯</strong>：分支回路按 ≤3% 校验，干线按 ≤2% 校验，合计 ≤5%。</p>
+<h2>二、基本公式</h2>
+<h3>三相 380V 回路</h3>
+<pre><code>ΔU% = √3 × I × L × (R·cosφ + X·sinφ) / U × 100%
+</code></pre>
+<h3>单相 220V 回路</h3>
+<pre><code>ΔU% = 2 × I × L × (R·cosφ + X·sinφ) / U × 100%
+</code></pre>
+<p>其中：
+- I：计算电流 (A)
+- L：电缆长度 (km)
+- R、X：电缆单位长度电阻、电抗 (Ω/km)
+- cosφ：功率因数</p>
+<h2>三、常用电缆阻抗参数（Ω/km，20°C）</h2>
+<table>
+<thead>
+<tr>
+<th>截面 mm²</th>
+<th>铜 R</th>
+<th>铝 R</th>
+<th>X（穿管/电缆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.5</td>
+<td>7.98</td>
+<td>13.30</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.94</td>
+<td>8.25</td>
+<td>0.095</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3.30</td>
+<td>5.53</td>
+<td>0.09</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.95</td>
+<td>3.26</td>
+<td>0.085</td>
+</tr>
+<tr>
+<td>16</td>
+<td>1.21</td>
+<td>2.04</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0.78</td>
+<td>1.32</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>35</td>
+<td>0.55</td>
+<td>0.94</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.39</td>
+<td>0.66</td>
+<td>0.075</td>
+</tr>
+<tr>
+<td>70</td>
+<td>0.28</td>
+<td>0.47</td>
+<td>0.075</td>
+</tr>
+<tr>
+<td>95</td>
+<td>0.20</td>
+<td>0.35</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>120</td>
+<td>0.16</td>
+<td>0.28</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>150</td>
+<td>0.13</td>
+<td>0.22</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>185</td>
+<td>0.10</td>
+<td>0.18</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>240</td>
+<td>0.08</td>
+<td>0.14</td>
+<td>0.065</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明</strong>：R 为 20°C 直流电阻近似值；温度升高时按 1.004/°C 修正（70°C 工作温度约 ×1.2）。</p>
+<h2>四、速查口诀（铜芯三相 380V）</h2>
+<p>近似公式（cosφ=0.8，θ=0.08）：</p>
+<pre><code>ΔU% ≈ I × L / (75 × S)      （S 为铜芯截面 mm²）
+</code></pre>
+<p><strong>例</strong>：I=50A，L=100m，S=25mm²：</p>
+<pre><code>ΔU% ≈ 50 × 0.1 / (75 × 25) = 0.27%   ✓ 远小于3%
+</code></pre>
+<h2>五、完整实例</h2>
+<p>某水泵回路：P=22kW，cosφ=0.85，效率0.9，UN=380V，电缆长度 150m，YJV-4×35mm²，穿管敷设。</p>
+<p><strong>步骤 1</strong>：计算电流</p>
+<pre><code>I = 22000 / (√3 × 380 × 0.85 × 0.9) ≈ 43.9 A
+</code></pre>
+<p><strong>步骤 2</strong>：校验载流量 → YJV 35mm² 穿管载流量约 95A ✓</p>
+<p><strong>步骤 3</strong>：校验电压降</p>
+<pre><code>ΔU% = √3 × 43.9 × 0.15 × (0.55×0.85 + 0.08×0.53) / 380 × 100% ≈ 1.63%  ✓
+</code></pre>
+<p><strong>结论</strong>：35mm² 满足载流量与电压降要求。</p>
+<h2>六、常见错误</h2>
+<ol>
+<li><strong>只校验载流量，不校验电压降</strong>：长距离小截面回路往往电压降超限</li>
+<li><strong>忽略 cosφ 的影响</strong>：低功率因数回路电压降显著增大</li>
+<li><strong>用 20°C 电阻计算</strong>：工作温度 70°C 时电阻约增大 20%</li>
+<li><strong>单相/三相公式混用</strong>：单相系数是 2，三相是 √3</li>
+</ol>
+<h2>七、在线计算工具</h2>
+<p>使用 <a href="https://18182119-qq.github.io/elec-calc-tool/">电气计算工具集 - 电压降模块</a> 输入功率/电流、长度、截面、cosφ，即可自动得到：</p>
+<ul>
+<li>电压降百分比</li>
+<li>是否满足 5%/3% 规范要求</li>
+<li>建议最小截面</li>
+</ul>
+<p>免费使用，无需注册。</p>
+<hr />
+<p><em>相关标签：#电压降 #导线截面 #电缆选型 #电气设计 #GB50052</em></p>
+</article>
+<div class="footer">
+  <p>© 2026 · <a href="https://github.com/18182119-QQ">GitHub</a></p>
+</div>
+</body>
+</html>
