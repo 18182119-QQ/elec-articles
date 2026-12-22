@@ -22,6 +22,10 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="keywords" content="{keywords}">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{title} | 电气计算工具集">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{canonical}">
 <script type="application/ld+json">
 {jsonld}
 </script>
